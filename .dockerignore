@@ -1,0 +1,14 @@
+**
+!Dockerfile
+!requirements.txt
+!*.py
+!alembic.ini
+!migrations/
+!migrations/**
+!static/
+!static/**
+!data/
+!data/manuals.json
+!docker/
+!docker/container.py
+**/__pycache__/

@@ -1,0 +1,104 @@
+[
+  {
+    "id": "atv320-v06",
+    "title": "ATV320 编程手册",
+    "model": "ATV320",
+    "version": "NVE41295 · 06",
+    "url": "https://download.se.com/files?p_Doc_Ref=NVE41295&p_File_Name=ATV320_Programming_Manual_EN_NVE41295_06.pdf&p_enDocType=User+guide",
+    "alarms": [
+      {
+        "code": "OBF",
+        "page": 412,
+        "excerpt": "DC Bus Overvoltage",
+        "summary": "手册将此报警归为直流母线过压。制动过程、负载反拖或供电电压偏高都可能与它有关。",
+        "keywords": ["母线过压", "直流母线过压", "母线电压过高", "减速时过压", "制动过急", "负载反拖"]
+      },
+      {
+        "code": "LFF3",
+        "page": 412,
+        "excerpt": "AI3 4-20mA loss",
+        "summary": "手册将此报警归为 AI3 模拟输入的 4–20 mA 给定信号丢失。",
+        "keywords": ["AI3", "4-20mA", "模拟信号丢失", "给定信号丢失"]
+      },
+      {
+        "code": "OCF",
+        "page": 413,
+        "excerpt": "Overcurrent",
+        "summary": "设备检测到过电流。手册列出的可能情况包括负载或惯量较大、机械卡滞和参数设置问题。",
+        "keywords": ["过电流", "过流", "电流过高", "电流过大", "机械卡滞", "负载惯量"]
+      },
+      {
+        "code": "OHF",
+        "page": 413,
+        "excerpt": "Drive Overheating",
+        "summary": "变频器检测到自身温度过高。",
+        "keywords": ["过热", "温度过高", "温度太高", "变频器很烫", "变频器发烫", "驱动器发热"]
+      },
+      {
+        "code": "PHF",
+        "page": 415,
+        "excerpt": "Input Phase Loss",
+        "summary": "手册将此报警归为输入侧缺相，有可能涉及供电缺相或熔断器故障。",
+        "keywords": ["输入缺相", "输入侧缺相", "输入少一相", "供电缺相", "电源缺相", "熔断器"]
+      },
+      {
+        "code": "SLF1",
+        "page": 417,
+        "excerpt": "Modbus Com Interrupt",
+        "summary": "设备检测到 Modbus 总线通信中断。",
+        "keywords": ["Modbus", "总线通信中断", "通信断开", "通讯中断", "通讯断了", "总线断开"]
+      },
+      {
+        "code": "USF",
+        "page": 420,
+        "excerpt": "Supply Mains UnderV",
+        "summary": "设备检测到供电电压不足。手册列出的可能情况包括电源电压偏低和瞬时电压跌落。",
+        "keywords": ["欠压", "电压偏低", "电压不足", "电压过低", "电压太低", "电压跌落", "电压掉下来了"]
+      }
+    ]
+  },
+  {
+    "id": "atv12-2018",
+    "title": "ATV12 用户手册",
+    "model": "ATV12",
+    "version": "BBV28581 · 04 (07/2018)",
+    "url": "https://iportal.se.com/Contents/docs/SQD-ATV12P075M2_USER%20GUIDE.PDF",
+    "alarms": [
+      {
+        "code": "OBF",
+        "page": 110,
+        "excerpt": "Overbraking",
+        "summary": "手册将此报警描述为制动过度，可能与制动过急或负载反拖有关。设备显示写法为 obF。",
+        "keywords": ["过度制动", "制动过度", "制动过急", "负载反拖", "减速太快"]
+      },
+      {
+        "code": "OHF",
+        "page": 110,
+        "excerpt": "Drive overheat",
+        "summary": "变频器检测到自身温度过高。",
+        "keywords": ["过热", "温度过高", "变频器很烫", "变频器发烫", "驱动器发热"]
+      },
+      {
+        "code": "OLF",
+        "page": 110,
+        "excerpt": "Motor overload",
+        "summary": "手册将此报警归为电机过载，电机电流过大可能触发它。",
+        "keywords": ["电机过载", "电机负载过重", "电机电流过大", "电机超载"]
+      },
+      {
+        "code": "SLF1",
+        "page": 111,
+        "excerpt": "Modbus communication",
+        "summary": "设备检测到 Modbus 通信中断。",
+        "keywords": ["Modbus", "通信中断", "通信断开", "通讯中断", "通讯断了", "总线断开"]
+      },
+      {
+        "code": "SPIF",
+        "page": 111,
+        "excerpt": "PI Feedback detected fault",
+        "summary": "手册将此报警归为 PI 反馈故障，关联的触发条件为反馈值低于下限。",
+        "keywords": ["PI反馈", "反馈太低", "反馈过低", "反馈值低于下限", "反馈值太低"]
+      }
+    ]
+  }
+]

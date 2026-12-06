@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>设备手册与报修工单</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="bar">
+    <div class="wrap bar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        设备报修助手
+      </div>
+      <nav id="navigation" aria-label="工作区" hidden>
+        <a href="#repair-assistant">报修助手</a>
+        <a href="#lookup">查手册</a>
+        <a href="#retrieval-agent">检索对比</a>
+        <a href="#work-orders">工单</a>
+        <a id="inventory-link" href="#inventory" hidden>设备台账</a>
+        <a id="catalog-link" href="#catalog" hidden>手册管理</a>
+      </nav>
+      <div id="session-controls" class="session-controls" hidden>
+        <span id="account-name"></span>
+        <button class="button secondary compact" id="logout" type="button">退出</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <header class="intro">
+      <h1>设备手册与报修工单</h1>
+      <p>选中设备，查询手册和工单进度，核对草稿后提交报修。</p>
+    </header>
+
+    <noscript><p class="notice" data-tone="error">请启用 JavaScript，才能查询手册和填写工单。</p></noscript>
+
+    <section class="panel login-panel" id="login-panel" aria-labelledby="login-title">
+      <div class="panel-heading"><h2 id="login-title">登录工作区</h2></div>
+      <form class="fields" id="login-form">
+        <div class="field"><label for="username">用户名</label><input id="username" name="username" maxlength="64" autocomplete="username" required></div>
+        <div class="field"><label for="password">密码</label><input id="password" name="password" type="password" maxlength="128" autocomplete="current-password" required></div>
+        <button class="button primary" type="submit">登录</button>
+      </form>
+      <p class="notice" id="login-notice" role="status" hidden></p>
+    </section>
+
+    <div id="authenticated-panel" hidden>
+    <section class="panel repair-assistant" id="repair-assistant" aria-labelledby="assistant-title">
+      <div class="panel-heading"><h2 id="assistant-title">设备报修助手</h2></div>
+      <form class="fields" id="agent-form" aria-describedby="agent-notice">
+        <div class="form-grid agent-selectors">
+          <div class="field">
+            <label for="agent-device">设备</label>
+            <select id="agent-device" required disabled><option value="">正在加载设备…</option></select>
+          </div>
+          <div class="thread-toolbar">
+            <div class="field">
+              <label for="agent-thread">此设备的对话</label>
+              <select id="agent-thread" disabled><option value="">新对话</option></select>
+            </div>
+            <button class="button secondary" id="new-thread" type="button" disabled>新对话</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="agent-query">故障、手册问题或报修进度</label>
+          <textarea id="agent-query" rows="3" maxlength="1000" placeholder="如设备显示 USF，启动后停机，请帮我报修。" required disabled></textarea>
+        </div>
+        <div class="form-actions">
+          <button class="button primary" id="agent-button" type="submit" disabled>发送</button>
+          <button class="button secondary" id="agent-stop" type="button" hidden>停止本轮</button>
+        </div>
+      </form>
+      <div class="notice" id="agent-notice" role="status" aria-live="polite" hidden></div>
+      <section class="agent-results" id="agent-results" aria-label="助手运行结果" aria-live="polite" hidden></section>
+      <section class="answer-card stream-preview" id="agent-preview" aria-label="本轮生成预览" hidden></section>
+    </section>
+
+    <div class="workspace" id="workspace-grid">
+      <section class="panel" id="lookup" aria-labelledby="lookup-title">
+        <div class="panel-heading">
+          <h2 id="lookup-title">手册查询</h2>
+        </div>
+        <form id="lookup-form" class="fields" aria-describedby="lookup-notice">
+          <div class="field">
+            <label for="manual">设备型号与手册版本</label>
+            <select id="manual" name="manual_id" required disabled>
+              <option value="">正在加载手册…</option>
+            </select>
+          </div>
+          <fieldset class="field" id="lookup-modes">
+            <legend>查询方式</legend>
+            <div class="choices">
+              <label><input type="radio" name="mode" value="exact" checked> 报警码</label>
+              <label><input type="radio" name="mode" value="description"> 故障描述</label>
+              <label><input type="radio" name="mode" value="ask"> AI 问答</label>
+            </div>
+          </fieldset>
+          <div class="field" id="code-field">
+            <label for="alarm-code">报警码</label>
+            <input type="text" id="alarm-code" name="alarm_code" maxlength="32" autocomplete="off" placeholder="例如 OBF" required>
+            <small>示例索引收录部分报警码。可试查 ATV320 或 ATV12 的 OBF。</small>
+          </div>
+          <div class="field" id="description-field" hidden>
+            <label for="search-description">故障描述</label>
+            <textarea id="search-description" name="description" rows="3" maxlength="1000" placeholder="例如供电电压偏低" disabled></textarea>
+          </div>
+          <div class="field" id="question-field" hidden>
+            <label for="lookup-question">关于所选手册的问题</label>
+            <textarea id="lookup-question" name="question" rows="3" maxlength="1000" placeholder="例如供电电压偏低时，手册里对应哪些报警？" disabled></textarea>
+          </div>
+          <div class="form-actions">
+            <button class="button primary" id="lookup-button" type="submit" disabled>查询手册</button>
+            <button class="button secondary" id="lookup-stop" type="button" hidden>停止生成</button>
+          </div>
+        </form>
+        <p class="notice" id="lookup-notice" role="status" aria-live="polite" hidden></p>
+        <section class="answer-card" id="lookup-answer" aria-label="手册问答结果" aria-live="polite" hidden></section>
+        <ul class="results" id="results" aria-label="手册查询结果" hidden></ul>
+      </section>
+
+      <section class="panel" id="draft-panel" aria-labelledby="draft-title" hidden>
+        <div class="panel-heading">
+          <h2 id="draft-title">报修工单</h2>
+          <span class="state" id="draft-state" hidden>模板草稿</span>
+        </div>
+        <button class="button secondary compact" id="direct-report" type="button">直接报修</button>
+        <p class="empty report-empty" id="draft-empty">可直接描述故障，也可以使用手册中的报警记录。</p>
+        <div id="draft-workspace" hidden>
+          <div class="selected" id="selected-alarm" hidden></div>
+          <form class="fields" id="draft-form">
+            <div class="field">
+              <label for="observation">现场现象</label>
+              <textarea id="observation" name="observation" rows="3" maxlength="1000" placeholder="记录发生时间、显示信息和现场情况" required></textarea>
+            </div>
+            <button class="button secondary" id="draft-button" type="submit">生成工单草稿</button>
+          </form>
+          <form class="fields editor" id="work-order-form" hidden>
+            <div class="field">
+              <label for="order-device">报修设备</label>
+              <select id="order-device" name="device_id" required></select>
+            </div>
+            <div class="field">
+              <label for="order-title">工单标题</label>
+              <input id="order-title" name="title" maxlength="120" required>
+            </div>
+            <div class="field">
+              <label for="order-description">工单说明</label>
+              <textarea id="order-description" name="description" rows="6" maxlength="2000" required></textarea>
+            </div>
+            <button class="button primary" id="submit-order" type="submit">确认并保存工单</button>
+          </form>
+        </div>
+        <p class="notice" id="draft-notice" role="status" aria-live="polite" hidden></p>
+      </section>
+    </div>
+
+    <section class="panel orders" id="retrieval-agent" aria-labelledby="retrieval-agent-title">
+      <div class="panel-heading"><h2 id="retrieval-agent-title">检索对比</h2></div>
+      <form class="fields" id="retrieval-agent-form" aria-describedby="retrieval-agent-notice">
+        <div class="form-grid">
+          <div class="field">
+            <label for="retrieval-manual">设备型号与手册版本</label>
+            <select id="retrieval-manual" required disabled><option value="">正在加载手册…</option></select>
+          </div>
+          <div class="field">
+            <label for="retrieval-query">报警码、故障描述或问题</label>
+            <textarea id="retrieval-query" rows="2" maxlength="1000" placeholder="例如供电电压偏低，设备启动后停机" required></textarea>
+          </div>
+        </div>
+        <div class="form-actions comparison-actions">
+          <div class="field">
+            <label for="comparison-rerank">混合检索重排</label>
+            <select id="comparison-rerank">
+              <option value="">系统默认</option>
+              <option value="on">启用</option>
+              <option value="off">关闭</option>
+            </select>
+          </div>
+          <button class="button primary" id="compare-button" type="submit" disabled>对比三种检索</button>
+        </div>
+      </form>
+      <p class="notice" id="retrieval-agent-notice" role="status" aria-live="polite" hidden></p>
+      <section class="comparison-grid" id="comparison-results" aria-label="检索对比结果" hidden></section>
+    </section>
+
+    <section class="panel orders" id="work-orders" aria-labelledby="orders-title">
+      <div class="panel-heading">
+        <h2 id="orders-title">已提交工单</h2>
+        <button class="button secondary compact" id="refresh-orders" type="button">刷新</button>
+      </div>
+      <form class="filter-row" id="order-filters">
+        <div class="field"><label for="order-status-filter">工单状态</label><select id="order-status-filter" name="status"><option value="">全部状态</option></select></div>
+        <button class="button secondary compact" type="submit">筛选</button>
+      </form>
+      <p class="notice" id="orders-notice" role="status" aria-live="polite" hidden></p>
+      <p class="empty" id="orders-empty" hidden>暂无已提交工单。</p>
+      <ol class="order-list" id="selected-order" aria-label="所选工单" hidden></ol>
+      <ol class="order-list" id="order-list" hidden></ol>
+      <div class="pagination" id="orders-pagination" hidden></div>
+    </section>
+
+    <section class="panel orders" id="inventory" aria-labelledby="inventory-title" hidden>
+      <div class="panel-heading"><h2 id="inventory-title">设备台账</h2><button class="button secondary compact" id="refresh-inventory" type="button">刷新台账</button></div>
+      <details class="management-create">
+        <summary>登记设备</summary>
+        <form class="fields editor" id="device-form">
+          <div class="form-grid">
+            <div class="field"><label for="device-code">资产编号</label><input id="device-code" name="asset_code" maxlength="64" required></div>
+            <div class="field"><label for="device-name">设备名称</label><input id="device-name" name="name" maxlength="120" required></div>
+            <div class="field"><label for="device-model">型号</label><input id="device-model" name="model" maxlength="80" required></div>
+            <div class="field"><label for="device-location">位置</label><input id="device-location" name="location" maxlength="120" required></div>
+          </div>
+          <button class="button primary" type="submit">登记</button>
+        </form>
+      </details>
+      <p class="notice" id="inventory-notice" role="status" hidden></p>
+      <ul class="order-list" id="inventory-list" aria-label="设备台账"></ul>
+      <div class="pagination" id="inventory-pagination" hidden></div>
+    </section>
+
+    <section class="panel orders" id="catalog" aria-labelledby="catalog-title" hidden>
+      <div class="panel-heading"><h2 id="catalog-title">手册管理</h2><button class="button secondary compact" id="refresh-catalog" type="button">刷新手册</button></div>
+      <details class="management-create">
+        <summary>导入 PDF 手册</summary>
+        <p id="pdf-import-help" class="management-help">选择带文字层的 PDF 和故障诊断章节。从文件第一页开始计页，单次最多导入 40 页，文件最多 25 MiB。</p>
+        <form class="fields editor" id="pdf-import-form" enctype="multipart/form-data" aria-describedby="pdf-import-help">
+          <div class="field"><label for="pdf-import-file">PDF 文件</label><input id="pdf-import-file" name="file" type="file" accept=".pdf,application/pdf" required></div>
+          <div class="form-grid">
+            <div class="field"><label for="pdf-import-id">手册 ID</label><input id="pdf-import-id" name="manual_id" maxlength="80" required></div>
+            <div class="field"><label for="pdf-import-title">手册标题</label><input id="pdf-import-title" name="title" maxlength="200" required></div>
+            <div class="field"><label for="pdf-import-model">型号</label><input id="pdf-import-model" name="model" maxlength="80" required></div>
+            <div class="field"><label for="pdf-import-version">版本</label><input id="pdf-import-version" name="version" maxlength="80" required></div>
+            <div class="field"><label for="pdf-import-start">起始页</label><input id="pdf-import-start" name="start_page" type="number" min="1" step="1" required></div>
+            <div class="field"><label for="pdf-import-end">结束页</label><input id="pdf-import-end" name="end_page" type="number" min="1" step="1" required></div>
+          </div>
+          <div class="field"><label for="pdf-import-url">厂商原始 HTTPS 链接（可选）</label><input id="pdf-import-url" name="original_url" type="url" maxlength="2048"></div>
+          <button class="button primary" id="pdf-import-button" type="submit">导入为手册草稿</button>
+        </form>
+        <p class="notice" id="pdf-import-notice" role="status" aria-live="polite" hidden></p>
+        <ul class="order-list" id="pdf-import-preview" aria-label="最近一次导入的手册" hidden></ul>
+      </details>
+      <details class="management-create">
+        <summary>登记手册</summary>
+        <form class="fields editor" id="manual-form">
+          <div class="form-grid">
+            <div class="field"><label for="manual-id">手册 ID</label><input id="manual-id" name="id" maxlength="80" required></div>
+            <div class="field"><label for="manual-title">标题</label><input id="manual-title" name="title" maxlength="200" required></div>
+            <div class="field"><label for="manual-model">型号</label><input id="manual-model" name="model" maxlength="80" required></div>
+            <div class="field"><label for="manual-version">版本</label><input id="manual-version" name="version" maxlength="80" required></div>
+          </div>
+          <div class="field"><label for="manual-url">厂商 HTTPS 链接</label><input id="manual-url" name="url" type="url" maxlength="2048" required></div>
+          <div class="field"><label for="manual-alarms">报警索引（JSON 数组）</label><textarea id="manual-alarms" name="alarms" rows="3" required>[]</textarea><small>每条包括 code、summary、keywords 和 page。没有索引时可留空数组。</small></div>
+          <button class="button primary" type="submit">保存草稿</button>
+        </form>
+      </details>
+      <p class="notice" id="catalog-notice" role="status" hidden></p>
+      <ul class="order-list" id="catalog-list" aria-label="手册目录"></ul>
+      <div class="pagination" id="catalog-pagination" hidden></div>
+    </section>
+    </div>
+  </main>
+</body>
+</html>
