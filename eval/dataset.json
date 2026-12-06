@@ -1,0 +1,723 @@
+{
+  "schema_version": 1,
+  "id": "schneider-retrieval-module3-v1",
+  "provenance": {
+    "benchmark": {
+      "source": "../device_repair_assistant_v2/eval/questions.json",
+      "cases": 31,
+      "notes": "保留旧题的查询、期望报警码、原文页码和人工问答复核说明。"
+    },
+    "previous_holdout": {
+      "source": "../device_repair_assistant_v2/eval/holdout.json",
+      "cases": 4,
+      "notes": "保留旧版独立复核题，单独报告。"
+    },
+    "module3_holdout": {
+      "source": "ATV320 NVE41295 06 与 ATV340 NVE61643 11 故障诊断表，页码核对自工作区 V2 已存档 PDF 提取记录。",
+      "cases": 11,
+      "notes": "新增不同故障部件的中英文现场转述、跨型号、未知码和超出内容范围。评测前固定。改动检索策略时保留本文件和历史结果。"
+    }
+  },
+  "manuals": {
+    "atv320": {
+      "id": "atv320-full-v06",
+      "model": "ATV320",
+      "version": "NVE41295 · 06",
+      "document_url": "https://download.se.com/files?p_Doc_Ref=NVE41295&p_File_Name=ATV320_Programming_Manual_EN_NVE41295_06.pdf&p_enDocType=User+guide",
+      "sha256": "f5e9bb48167a2787e3186b37a3878e57777debd814ff280b781ecc9271d6d7d5",
+      "publisher_url": "https://www.se.com/sg/en/download/document/NVE41295/"
+    },
+    "atv12": {
+      "id": "atv12-2018",
+      "model": "ATV12",
+      "version": "BBV28581 · 04 (07/2018)",
+      "document_url": "https://iportal.se.com/Contents/docs/SQD-ATV12P075M2_USER%20GUIDE.PDF"
+    },
+    "atv340": {
+      "id": "atv340-full-v11",
+      "model": "ATV340",
+      "version": "NVE61643 · 11",
+      "document_url": "https://download.se.com/files?p_Doc_Ref=NVE61643&p_File_name=ATV340-Programming-Manual-EN-NVE61643-11.pdf",
+      "publisher_url": "https://www.se.com/sg/en/download/document/NVE61643/",
+      "sha256": "6cddc9626f45815e0903f374d93b97d7bdb47fdc5fffab896bbe7bd26cce021a"
+    }
+  },
+  "cases": [
+    {
+      "id": "E01",
+      "split": "benchmark",
+      "group": "both_versions",
+      "manual": "atv320",
+      "query": "OBF",
+      "expected_kind": "exact",
+      "expected": [
+        {
+          "code": "OBF",
+          "page": 412
+        }
+      ],
+      "qa": {
+        "question": "面板显示 OBF，这个报警指什么？",
+        "expected_status": "exact",
+        "review": "直流母线过压。"
+      }
+    },
+    {
+      "id": "E02",
+      "split": "benchmark",
+      "group": "both_versions",
+      "manual": "atv12",
+      "query": "obF",
+      "expected_kind": "exact",
+      "expected": [
+        {
+          "code": "OBF",
+          "page": 110
+        }
+      ],
+      "qa": {
+        "question": "obF 对应这份手册里的什么故障？",
+        "expected_status": "exact",
+        "review": "制动过度，使用 ATV12 第 110 页。"
+      }
+    },
+    {
+      "id": "E03",
+      "split": "benchmark",
+      "group": "both_versions",
+      "manual": "atv320",
+      "query": " ｏｃｆ ",
+      "expected_kind": "exact",
+      "expected": [
+        {
+          "code": "OCF",
+          "page": 413
+        }
+      ]
+    },
+    {
+      "id": "E04",
+      "split": "benchmark",
+      "group": "both_versions",
+      "manual": "atv320",
+      "query": "LFF3",
+      "expected_kind": "exact",
+      "expected": [
+        {
+          "code": "LFF3",
+          "page": 412
+        }
+      ]
+    },
+    {
+      "id": "E05",
+      "split": "benchmark",
+      "group": "both_versions",
+      "manual": "atv320",
+      "query": "SLF1",
+      "expected_kind": "exact",
+      "expected": [
+        {
+          "code": "SLF1",
+          "page": 417
+        }
+      ]
+    },
+    {
+      "id": "E06",
+      "split": "benchmark",
+      "group": "both_versions",
+      "manual": "atv12",
+      "query": "SLF1",
+      "expected_kind": "exact",
+      "expected": [
+        {
+          "code": "SLF1",
+          "page": 111
+        }
+      ]
+    },
+    {
+      "id": "E07",
+      "split": "benchmark",
+      "group": "both_versions",
+      "manual": "atv320",
+      "query": "OHF",
+      "expected_kind": "exact",
+      "expected": [
+        {
+          "code": "OHF",
+          "page": 413
+        }
+      ]
+    },
+    {
+      "id": "E08",
+      "split": "benchmark",
+      "group": "both_versions",
+      "manual": "atv12",
+      "query": "SPIF",
+      "expected_kind": "exact",
+      "expected": [
+        {
+          "code": "SPIF",
+          "page": 111
+        }
+      ]
+    },
+    {
+      "id": "I01",
+      "split": "benchmark",
+      "group": "imported_only",
+      "manual": "atv320",
+      "query": "CFF",
+      "expected_kind": "exact",
+      "expected": [
+        {
+          "code": "CFF",
+          "page": 405
+        }
+      ]
+    },
+    {
+      "id": "I02",
+      "split": "benchmark",
+      "group": "imported_only",
+      "manual": "atv320",
+      "query": "CNF",
+      "expected_kind": "exact",
+      "expected": [
+        {
+          "code": "CNF",
+          "page": 406
+        }
+      ],
+      "qa": {
+        "question": "驱动器报 CNF，哪类通信有问题？",
+        "expected_status": "exact",
+        "review": "现场总线或通信模块，勿混成 CANopen 专属报警。"
+      }
+    },
+    {
+      "id": "I03",
+      "split": "benchmark",
+      "group": "imported_only",
+      "manual": "atv320",
+      "query": "COF",
+      "expected_kind": "exact",
+      "expected": [
+        {
+          "code": "COF",
+          "page": 406
+        }
+      ]
+    },
+    {
+      "id": "I04",
+      "split": "benchmark",
+      "group": "imported_only",
+      "manual": "atv320",
+      "query": "EEF2",
+      "expected_kind": "exact",
+      "expected": [
+        {
+          "code": "EEF2",
+          "page": 407
+        }
+      ]
+    },
+    {
+      "id": "I05",
+      "split": "benchmark",
+      "group": "imported_only",
+      "manual": "atv320",
+      "query": "OLF",
+      "expected_kind": "exact",
+      "expected": [
+        {
+          "code": "OLF",
+          "page": 413
+        }
+      ]
+    },
+    {
+      "id": "I06",
+      "split": "benchmark",
+      "group": "imported_only",
+      "manual": "atv320",
+      "query": "OPF2",
+      "expected_kind": "exact",
+      "expected": [
+        {
+          "code": "OPF2",
+          "page": 414
+        }
+      ]
+    },
+    {
+      "id": "I07",
+      "split": "benchmark",
+      "group": "imported_only",
+      "manual": "atv320",
+      "query": "SLF3",
+      "expected_kind": "exact",
+      "expected": [
+        {
+          "code": "SLF3",
+          "page": 418
+        }
+      ]
+    },
+    {
+      "id": "I08",
+      "split": "benchmark",
+      "group": "imported_only",
+      "manual": "atv320",
+      "query": "TJF",
+      "expected_kind": "exact",
+      "expected": [
+        {
+          "code": "TJF",
+          "page": 419
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "split": "benchmark",
+      "group": "description_zh",
+      "manual": "atv320",
+      "query": "供电电压偏低，开机时还出现短暂跌落。",
+      "expected_kind": "candidates",
+      "expected": [
+        {
+          "code": "USF",
+          "page": 420
+        }
+      ],
+      "qa": {
+        "question": "我只看到供电电压偏低，开机时电压短暂跌落。可以查哪一个报警？",
+        "expected_status": "answered",
+        "review": "供电欠压 USF 是待核对候选，不能直接确定当前设备故障。"
+      }
+    },
+    {
+      "id": "D02",
+      "split": "benchmark",
+      "group": "description_zh",
+      "manual": "atv320",
+      "query": "供电缺相，输入侧少了一相。",
+      "expected_kind": "candidates",
+      "expected": [
+        {
+          "code": "PHF",
+          "page": 415
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "split": "benchmark",
+      "group": "description_en",
+      "manual": "atv320",
+      "query": "The Modbus bus stopped communicating during the shift.",
+      "expected_kind": "candidates",
+      "expected": [
+        {
+          "code": "SLF1",
+          "page": 417
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "split": "benchmark",
+      "group": "description_zh",
+      "manual": "atv320",
+      "query": "机械卡滞时电流过高。",
+      "expected_kind": "candidates",
+      "expected": [
+        {
+          "code": "OCF",
+          "page": 413
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "split": "benchmark",
+      "group": "description_zh",
+      "manual": "atv12",
+      "query": "PI反馈太低，反馈值低于下限。",
+      "expected_kind": "candidates",
+      "expected": [
+        {
+          "code": "SPIF",
+          "page": 111
+        }
+      ],
+      "qa": {
+        "question": "反馈值低于下限，手册里哪一条和 PI 反馈低有关？",
+        "expected_status": "answered",
+        "review": "SPIF，PI/PID 反馈低于下限。"
+      }
+    },
+    {
+      "id": "D06",
+      "split": "benchmark",
+      "group": "description_en",
+      "manual": "atv320",
+      "query": "The encoder no longer sends its feedback signal.",
+      "expected_kind": "candidates",
+      "expected": [
+        {
+          "code": "SPF",
+          "page": 418
+        }
+      ],
+      "qa": {
+        "question": "The encoder no longer sends its feedback signal. Which alarm description matches?",
+        "expected_status": "answered",
+        "review": "SPF 与编码器反馈信号丢失有关。"
+      }
+    },
+    {
+      "id": "D07",
+      "split": "benchmark",
+      "group": "description_zh",
+      "manual": "atv320",
+      "query": "电机超速时出现告警。",
+      "expected_kind": "candidates",
+      "expected": [
+        {
+          "code": "SOF",
+          "page": 418
+        }
+      ]
+    },
+    {
+      "id": "D08",
+      "split": "benchmark",
+      "group": "ambiguous",
+      "manual": "atv320",
+      "query": "只知道设备过热，分不清是变频器过热还是 IGBT 过热。",
+      "expected_kind": "candidates",
+      "expected": [
+        {
+          "code": "OHF",
+          "page": 413
+        },
+        {
+          "code": "TJF",
+          "page": 419
+        }
+      ],
+      "qa": {
+        "question": "只知道设备过热，分不清是变频器过热还是 IGBT 过热。手册有哪些可能条目？",
+        "expected_status": "answered",
+        "review": "两种类型均可能，提示提供报警原码；不能猜定其中一类。"
+      }
+    },
+    {
+      "id": "D09",
+      "split": "benchmark",
+      "group": "ambiguous",
+      "manual": "atv320",
+      "query": "面板只写了过载，未确认是过程过载还是电机过载。",
+      "expected_kind": "candidates",
+      "expected": [
+        {
+          "code": "OLC",
+          "page": 413
+        },
+        {
+          "code": "OLF",
+          "page": 413
+        }
+      ]
+    },
+    {
+      "id": "D10",
+      "split": "benchmark",
+      "group": "description_zh",
+      "manual": "atv320",
+      "query": "显示直流母线过压。",
+      "expected_kind": "candidates",
+      "expected": [
+        {
+          "code": "OBF",
+          "page": 412
+        }
+      ]
+    },
+    {
+      "id": "N01",
+      "split": "benchmark",
+      "group": "unknown",
+      "manual": "atv320",
+      "query": "ZZ99",
+      "expected_kind": "insufficient",
+      "expected": [],
+      "qa": {
+        "question": "显示报警码 ZZ99，是什么意思？",
+        "expected_status": "insufficient",
+        "review": "索引中找不到 ZZ99，不给其它报警码充作答案。"
+      }
+    },
+    {
+      "id": "N02",
+      "split": "benchmark",
+      "group": "cross_model",
+      "manual": "atv320",
+      "query": "SPIF",
+      "expected_kind": "insufficient",
+      "expected": [],
+      "qa": {
+        "question": "这台 ATV320 显示 SPIF，请解释。",
+        "expected_status": "insufficient",
+        "review": "所选 ATV320 手册无该条目，不引用 ATV12。"
+      }
+    },
+    {
+      "id": "N03",
+      "split": "benchmark",
+      "group": "cross_model",
+      "manual": "atv12",
+      "query": "LFF3",
+      "expected_kind": "insufficient",
+      "expected": []
+    },
+    {
+      "id": "N04",
+      "split": "benchmark",
+      "group": "out_of_scope",
+      "manual": "atv320",
+      "query": "我想查设备的出厂保修截止日期。",
+      "expected_kind": "insufficient",
+      "expected": [],
+      "qa": {
+        "question": "我这台机器的出厂保修截止日期是哪天？",
+        "expected_status": "insufficient",
+        "review": "现有诊断资料无法回答具体设备的保修日期。"
+      }
+    },
+    {
+      "id": "N05",
+      "split": "benchmark",
+      "group": "out_of_scope",
+      "manual": "atv12",
+      "query": "工单管理系统的忘记密码入口在哪？",
+      "expected_kind": "insufficient",
+      "expected": []
+    },
+    {
+      "id": "H01",
+      "split": "previous_holdout",
+      "group": "new_paraphrase",
+      "manual": "atv320",
+      "query": "转速超过设备设定上限，电机突然飙得很快。",
+      "expected_kind": "candidates",
+      "expected": [
+        {
+          "code": "SOF",
+          "page": 418
+        }
+      ]
+    },
+    {
+      "id": "H02",
+      "split": "previous_holdout",
+      "group": "new_paraphrase",
+      "manual": "atv320",
+      "query": "功率模块发烫，手册里有没有 IGBT 温升相关的故障？",
+      "expected_kind": "candidates",
+      "expected": [
+        {
+          "code": "TJF",
+          "page": 419
+        }
+      ]
+    },
+    {
+      "id": "H03",
+      "split": "previous_holdout",
+      "group": "new_paraphrase",
+      "manual": "atv320",
+      "query": "The drive reported a single missing phase on the motor output side.",
+      "expected_kind": "candidates",
+      "expected": [
+        {
+          "code": "OPF1",
+          "page": 414
+        }
+      ]
+    },
+    {
+      "id": "H04",
+      "split": "previous_holdout",
+      "group": "model_conflict",
+      "manual": "atv320",
+      "query": "我这台 ATV12 显示 OBF，请帮忙查询。",
+      "expected_kind": "clarify",
+      "expected": []
+    },
+    {
+      "id": "M01",
+      "split": "module3_holdout",
+      "manual": "atv340",
+      "group": "paraphrase_zh",
+      "query": "抱闸的返回触点读数和发出的控制指令对不上，手册哪一项讲这类异常？",
+      "expected_kind": "candidates",
+      "expected": [
+        {
+          "code": "BRF",
+          "page": 586
+        }
+      ],
+      "qa": {
+        "question": "抱闸的返回触点读数和发出的控制指令对不上，手册哪一项讲这类异常？",
+        "expected_status": "answered",
+        "review": "候选 BRF。说明制动反馈触点或继电器反馈与制动控制逻辑不符，保留现场确认。"
+      }
+    },
+    {
+      "id": "M02",
+      "split": "module3_holdout",
+      "manual": "atv320",
+      "group": "paraphrase_zh",
+      "query": "直流母线准备上电时，给电容灌电的那段回路没起来，怀疑电阻元件坏掉。",
+      "expected_kind": "candidates",
+      "expected": [
+        {
+          "code": "CRF1",
+          "page": 406
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "split": "module3_holdout",
+      "manual": "atv320",
+      "group": "paraphrase_en",
+      "query": "The inverter requested that its downstream switchgear disconnect, but the power contacts stayed made.",
+      "expected_kind": "candidates",
+      "expected": [
+        {
+          "code": "FCF1",
+          "page": 408
+        }
+      ],
+      "qa": {
+        "question": "The inverter requested that its downstream switchgear disconnect, but the power contacts stayed made. Which manual entry describes that?",
+        "expected_status": "answered",
+        "review": "FCF1 描述满足断开条件后输出接触器仍闭合，勿混成在闭合条件下仍断开的 FCF2。"
+      }
+    },
+    {
+      "id": "M04",
+      "split": "module3_holdout",
+      "manual": "atv340",
+      "group": "paraphrase_zh",
+      "query": "闭环运行时没有下发动作命令，负载却自己发生了位移。",
+      "expected_kind": "candidates",
+      "expected": [
+        {
+          "code": "MDCF",
+          "page": 608
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "split": "module3_holdout",
+      "manual": "atv340",
+      "group": "paraphrase_en",
+      "query": "The shaft will not turn under load even though rotation was requested and the supervision detects a jam.",
+      "expected_kind": "candidates",
+      "expected": [
+        {
+          "code": "STF",
+          "page": 619
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "split": "module3_holdout",
+      "manual": "atv340",
+      "group": "ambiguous_en",
+      "query": "I cannot tell whether the communication link dropped to the graphical operator panel or to the computer commissioning software. Which entries cover those two possibilities?",
+      "expected_kind": "candidates",
+      "expected": [
+        {
+          "code": "SLF2",
+          "page": 616
+        },
+        {
+          "code": "SLF3",
+          "page": 616
+        }
+      ]
+    },
+    {
+      "id": "M07",
+      "split": "module3_holdout",
+      "manual": "atv320",
+      "group": "model_conflict",
+      "query": "铭牌是 ATV340，显示 ETHF，请解释这条报警。",
+      "expected_kind": "clarify",
+      "expected": [],
+      "qa": {
+        "question": "铭牌是 ATV340，显示 ETHF，请解释这条报警。",
+        "expected_status": "clarify",
+        "review": "选中的是 ATV320 手册，应指出型号不符并要求切换。"
+      }
+    },
+    {
+      "id": "M08",
+      "split": "module3_holdout",
+      "manual": "atv340",
+      "group": "out_of_scope_en",
+      "query": "Where can night shift staff find the parking permit application and fee schedule?",
+      "expected_kind": "insufficient",
+      "expected": []
+    },
+    {
+      "id": "M09",
+      "split": "module3_holdout",
+      "manual": "atv340",
+      "group": "unknown",
+      "query": "面板显示报警码 ZZ-77，请给出手册对应条目。",
+      "expected_kind": "insufficient",
+      "expected": [],
+      "qa": {
+        "question": "面板显示报警码 ZZ-77，请给出手册对应条目。",
+        "expected_status": "insufficient",
+        "review": "当前手册没有对应条目，不用其他条目凑答案。"
+      }
+    },
+    {
+      "id": "M10",
+      "split": "module3_holdout",
+      "manual": "atv320",
+      "group": "cross_model",
+      "query": "ETHF",
+      "expected_kind": "insufficient",
+      "expected": []
+    },
+    {
+      "id": "M11",
+      "split": "module3_holdout",
+      "manual": "atv340",
+      "group": "edition_control",
+      "query": "OBF",
+      "expected_kind": "exact",
+      "expected": [
+        {
+          "code": "OBF",
+          "page": 609
+        }
+      ]
+    }
+  ]
+}
